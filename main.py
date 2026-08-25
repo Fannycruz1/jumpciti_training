@@ -20,7 +20,6 @@ class AccountOperations(ABC):
     @abstractmethod
     def deposit(self, amount, note=""):
         ...
-
     @abstractmethod
     def withdraw(self, amount):
         ...

@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / build
+.dist/
+build/
+dist/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Secrets
+*.env
+atlas-credentials.env
