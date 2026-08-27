@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1128;
+  --color-navy-surface: #111c3d;
+}

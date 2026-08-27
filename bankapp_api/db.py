@@ -12,6 +12,4 @@ uri = os.getenv("MONGODB_URI")
 client = MongoClient(uri, serverSelectionTimeoutMS=5000)
 db = client["customerdata"]
 customers_collection = db["customers"]
-
-if __name__ == "__main__":
-    print("Connected databases:", client.list_database_names())
+accounts_collection = db["accounts"]
