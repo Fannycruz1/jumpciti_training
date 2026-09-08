@@ -1,0 +1,37 @@
+aws_lambda_function.api: Creating...
+aws_lambda_function.api: Still creating... [00m10s elapsed]
+aws_lambda_function.api: Creation complete after 12s [id=fannycruz-bankapp-api]
+aws_lambda_function_url.api: Creating...
+aws_lambda_function_url.api: Creation complete after 0s [id=fannycruz-bankapp-api]
+aws_cloudfront_distribution.this: Creating...
+aws_cloudfront_distribution.this: Still creating... [00m10s elapsed]
+aws_cloudfront_distribution.this: Still creating... [00m20s elapsed]
+aws_cloudfront_distribution.this: Still creating... [00m30s elapsed]
+aws_cloudfront_distribution.this: Still creating... [00m40s elapsed]
+aws_cloudfront_distribution.this: Still creating... [00m50s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m00s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m10s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m20s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m30s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m40s elapsed]
+aws_cloudfront_distribution.this: Still creating... [01m50s elapsed]
+aws_cloudfront_distribution.this: Still creating... [02m00s elapsed]
+aws_cloudfront_distribution.this: Still creating... [02m10s elapsed]
+aws_cloudfront_distribution.this: Still creating... [02m20s elapsed]
+aws_cloudfront_distribution.this: Still creating... [02m30s elapsed]
+aws_cloudfront_distribution.this: Creation complete after 2m30s [id=EZZXEFMDDZOXI]
+data.aws_iam_policy_document.frontend_bucket_policy: Reading...
+aws_lambda_permission.cloudfront_invoke: Creating...
+data.aws_iam_policy_document.frontend_bucket_policy: Read complete after 0s [id=1916934016]
+aws_s3_bucket_policy.frontend: Creating...
+aws_lambda_permission.cloudfront_invoke: Creation complete after 0s [id=AllowCloudFrontInvokeFunctionUrl]
+aws_s3_bucket_policy.frontend: Creation complete after 1s [id=fannycruz-bankapp-frontend-83ef8ff0]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+distribution_id = "EZZXEFMDDZOXI"
+frontend_bucket_name = "fannycruz-bankapp-frontend-83ef8ff0"
+lambda_function_name = "fannycruz-bankapp-api"
+site_url = "https://dw4b9u4keisp3.cloudfront.net"

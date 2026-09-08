@@ -1,0 +1,65 @@
+random_id.frontend_suffix: Refreshing state... [id=g--P8A]
+data.archive_file.lambda_zip: Reading...
+data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Reading...
+data.aws_cloudfront_cache_policy.caching_optimized: Reading...
+data.aws_cloudfront_cache_policy.caching_disabled: Reading...
+aws_cloudwatch_log_group.lambda: Refreshing state... [id=/aws/lambda/fannycruz-bankapp-api]
+aws_cloudfront_origin_access_control.s3: Refreshing state... [id=ES55QGE3LI9OS]
+aws_cloudfront_origin_access_control.lambda: Refreshing state... [id=E3AATMQNGWEZI2]
+aws_s3_bucket.frontend: Refreshing state... [id=fannycruz-bankapp-frontend-83ef8ff0]
+data.aws_cloudfront_cache_policy.caching_disabled: Read complete after 1s [id=4135ea2d-6df8-44a3-9df3-4b5a84be39ad]
+data.aws_cloudfront_cache_policy.caching_optimized: Read complete after 1s [id=658327ea-f89d-4fab-a63d-7e88639e58f6]
+data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Read complete after 1s [id=b689b0a8-53d0-40ab-baf2-68738e2966ac]
+aws_s3_bucket_versioning.frontend: Refreshing state... [id=fannycruz-bankapp-frontend-83ef8ff0]
+aws_s3_bucket_server_side_encryption_configuration.frontend: Refreshing state... [id=fannycruz-bankapp-frontend-83ef8ff0]
+aws_s3_bucket_public_access_block.frontend: Refreshing state... [id=fannycruz-bankapp-frontend-83ef8ff0]
+aws_s3_object.frontend_files["assets/index-DLZFN9cv.css"]: Refreshing state... [id=assets/index-DLZFN9cv.css]
+aws_s3_object.frontend_files["assets/index-DIhEsjc4.js"]: Refreshing state... [id=assets/index-DIhEsjc4.js]
+aws_s3_object.frontend_files["favicon.svg"]: Refreshing state... [id=favicon.svg]
+aws_s3_object.frontend_files["index.html"]: Refreshing state... [id=index.html]
+aws_s3_object.frontend_files["icons.svg"]: Refreshing state... [id=icons.svg]
+data.archive_file.lambda_zip: Still reading... [00m10s elapsed]
+data.archive_file.lambda_zip: Still reading... [00m20s elapsed]
+data.archive_file.lambda_zip: Still reading... [00m30s elapsed]
+data.archive_file.lambda_zip: Still reading... [00m40s elapsed]
+data.archive_file.lambda_zip: Still reading... [00m50s elapsed]
+data.archive_file.lambda_zip: Still reading... [01m00s elapsed]
+data.archive_file.lambda_zip: Still reading... [01m10s elapsed]
+data.archive_file.lambda_zip: Still reading... [01m20s elapsed]
+data.archive_file.lambda_zip: Read complete after 1m28s [id=4feddc45be36c5789ba54f0d8f5bef5eb10da3a0]
+aws_lambda_function.api: Refreshing state... [id=fannycruz-bankapp-api]
+aws_lambda_function_url.api: Refreshing state... [id=fannycruz-bankapp-api]
+aws_cloudfront_distribution.this: Refreshing state... [id=EZZXEFMDDZOXI]
+aws_lambda_permission.cloudfront_invoke: Refreshing state... [id=AllowCloudFrontInvokeFunctionUrl]
+data.aws_iam_policy_document.frontend_bucket_policy: Reading...
+data.aws_iam_policy_document.frontend_bucket_policy: Read complete after 0s [id=1916934016]
+aws_s3_bucket_policy.frontend: Refreshing state... [id=fannycruz-bankapp-frontend-83ef8ff0]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_lambda_permission.cloudfront_invoke must be replaced
+-/+ resource "aws_lambda_permission" "cloudfront_invoke" {
+      + function_url_auth_type = "AWS_IAM" # forces replacement
+      ~ id                     = "AllowCloudFrontInvokeFunctionUrl" -> (known after apply)
+      + statement_id_prefix    = (known after apply)
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+aws_lambda_permission.cloudfront_invoke: Destroying... [id=AllowCloudFrontInvokeFunctionUrl]
+aws_lambda_permission.cloudfront_invoke: Destruction complete after 0s
+aws_lambda_permission.cloudfront_invoke: Creating...
+aws_lambda_permission.cloudfront_invoke: Creation complete after 0s [id=AllowCloudFrontInvokeFunctionUrl]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+distribution_id = "EZZXEFMDDZOXI"
+frontend_bucket_name = "fannycruz-bankapp-frontend-83ef8ff0"
+lambda_function_name = "fannycruz-bankapp-api"
+site_url = "https://dw4b9u4keisp3.cloudfront.net"

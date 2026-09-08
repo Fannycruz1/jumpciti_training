@@ -1,0 +1,15 @@
+# Copy this file to terraform.tfvars and fill in real values.
+# terraform.tfvars is gitignored (infra/.gitignore) — never commit real credentials.
+
+project_name = "fannycruz-bankapp"
+aws_region   = "us-east-1"
+mongodb_uri  = "mongodb+srv://<user>:<password>@<cluster-host>/?retryWrites=true&w=majority"
+
+# Signing key for JWT session cookies.
+# Generate with: python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+jwt_secret = "<random-48-byte-urlsafe-string>"
+
+# This account's IAM user cannot create roles — reuse a pre-existing one.
+# Find it in your lab portal's AWS Details panel, or via the AWS Console (IAM > Roles)
+# if your console login has more visibility than the CLI credentials.
+lambda_execution_role_arn = "arn:aws:iam::<account-id>:role/<existing-role-name>"

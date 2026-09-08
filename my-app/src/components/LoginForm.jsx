@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../useAuth'
+import { landingPathFor } from '../lib/landing'
 import InputField from './InputField'
 import LoginButton from './LoginButton'
 import ErrorAlert from './ErrorAlert'
-
-const API_BASE = 'http://localhost:8000/api/v1';
 
 function LoginForm() {
   const [username, setUsername] = useState('');
@@ -11,33 +12,24 @@ function LoginForm() {
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [customer, setCustomer] = useState(null);
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.detail || 'Login failed');
-      }
-      setCustomer(data);
+      const signedInCustomer = await login(username, password);
+      // replace, so the back button doesn't return to the login form.
+      navigate(landingPathFor(signedInCustomer), { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
   };
-
-  if (customer) {
-    return <p className="text-slate-100">Welcome, {customer.name}.</p>;
-  }
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-7">

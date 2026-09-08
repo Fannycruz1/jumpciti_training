@@ -1,0 +1,6 @@
+fastapi
+pymongo
+python-dotenv
+mangum
+bcrypt
+PyJWT
